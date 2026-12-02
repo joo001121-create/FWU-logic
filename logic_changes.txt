@@ -1,0 +1,218 @@
+diff --git a/fwu_v2/Logic/Alarm-1.py b/fwu_v2/Logic/Alarm-1.py
+index fc275cf..7deca90 100644
+--- a/fwu_v2/Logic/Alarm-1.py
++++ b/fwu_v2/Logic/Alarm-1.py
+@@ -1,4 +1,3 @@
+-# LJH[2026.1117]?대? ?쇱꽌 ?좏슚??諛???룸뙋???뚮엺: S ----
+ LIMIT_TIMER = 0
+ FAN_FAIL_TIMER = 1
+ SAT_FAIL_TIMER = 2
+@@ -233,7 +232,6 @@ if engine.READPOINT("VP_FWU_Command") == 1 and engine.READPOINT("VP_FWU_SF_Speed
+         # ?좉퇋 ?ъ쓽 ?뺤븬-?띾웾 怨≪꽑怨??덉슜 理쒕??띾룄瑜?湲곗??쇰줈, ??怨좎옣 ?쒖뿉??         # ?붽뎄 ?뺤븬?먯꽌 紐⑺몴 ?띾웾???뺣낫?????덈뒗 怨좎옣 ?덉슜 ??섎? ?뺤씤??寃?
+         # ?뺤씤 寃곌낵??留욎떠 ?꾨옒 醫낇빀 怨좎옣 ???湲곗?怨?Failover ?뺤? ?곌퀎瑜??ш??좏븳??
+-        # FAN_COUNT??紐⑤뜽???ㅼ젣 ?ㅼ튂 ??섏씠硫? 怨좎옣 湲곗? 議곗젙???꾪빐 蹂寃쏀븯吏 ?딅뒗??
+         if sf_fail_count * 2 >= FAN_COUNT :
+             engine.WRITEPOINT("VP_FWU_SF_Failure_Alarm", 1)
+         else :
+@@ -327,4 +325,4 @@ else :
+     engine.WRITEPOINT("VP_FWU_SAD_Not_Close_Alarm", 0)
+     engine.SECTIMER(SAD_CLOSE_TIMER, 0)
+ 
+-# LJH[2026.1117]?대? ?쇱꽌 ?좏슚??諛???룸뙋???뚮엺: E ----
++# LJH[2026.1117]?대? ?쇱꽌 ?좏슚??諛???룸뙋???뚮엺
+diff --git a/fwu_v2/Logic/Alarm-2.py b/fwu_v2/Logic/Alarm-2.py
+index 1c1d72c..81069cb 100644
+--- a/fwu_v2/Logic/Alarm-2.py
++++ b/fwu_v2/Logic/Alarm-2.py
+@@ -1,7 +1,6 @@
+-# LJH[2026.1117]?쇱꽌 ?뚮엺 遺꾨━? ?꾩닔 ?꾪꽣 媛먯떆 ?좎?: S ----
+ LEAK_TIMER = 8
+ FILTER_TIMER = 9
+-# ?꾩닔 ?낅젰 DI 二쇱냼??HW ?뺤씤 ???곌껐. ?몃? ?쇱꽌 怨좎옣? Zone 釉붾줉?먯꽌 泥섎━.
++# ?꾩닔 ?낅젰 DI 二쇱냼??HW ?뺤씤 ???곌껐
+ LEAK_CONFIRM_SECONDS = 5
+ FILTER_CONFIRM_SECONDS = 30
+ engine = ddc_logic()
+@@ -13,16 +12,13 @@ else :
+     engine.WRITEPOINT("VP_FWU_Leak_Alarm", 0)
+ 
+ # ?꾪꽣 ?뚮엺? 湲곗〈?濡??낅젰 ON??30珥덈? 珥덇낵?섎㈃ 諛쒖깮?섍퀬 OFF ???댁젣?쒕떎.
+-# ?ν썑 ?꾪꽣 援먯껜?쒖젏 ?덉륫 諛⑹떇 ?곸슜 ?덉젙(李⑥븬 ?ㅼ쐞移??묐룞?띾웾 異쒖썝?섎ː??v8).
++# ?ν썑 ?꾪꽣 援먯껜?쒖젏 ?덉륫 諛⑹떇 ?곸슜 ?덉젙(李⑥븬 ?ㅼ쐞移??묐룞?띾웾 異쒖썝?섎ː??李몄“).
+ # OFF->ON ?꾪솚 ???띾웾??湲곕줉?섍퀬, ???꾪꽣/援먯껜 湲곗? ?꾪꽣??湲곗??띾웾怨? # 鍮꾧탳??留됲옒 吏??諛??댁쟾?쒓컙 ?대젰?쇰줈 ?붿뿬 ?댁쟾?쒓컙???덉륫?쒕떎.
+-# ?곸슜 ??湲곗??띾웾 ?쒗뿕, FMS ?띾웾 ?뺥솗?? ?꾪솚 寃異?諛??대젰 蹂댁〈???뺤씤??寃?
+-# 吏꾨떒???묐룞李⑥븬?먯꽌???뺤긽 ?꾪꽣??ON?????덉쑝誘濡?湲곗〈 ?뚮엺怨쇱쓽 援щ텇???꾩슂?섎떎.
+-# ?꾪솚?띾웾? 30珥??뚮엺 ?뺤젙 ?쒖젏???꾨땶 ?ㅼ젣 OFF->ON ?쒖젏?먯꽌 痍⑤뱷??寃?
+ if engine.READPOINT("FWU_FILTER_ALARM") == 1 :
+     if engine.SECTIMER(FILTER_TIMER, 1) > FILTER_CONFIRM_SECONDS :
+         engine.WRITEPOINT("VP_FWU_Filter_Alarm", 1)
+ else :
+     engine.SECTIMER(FILTER_TIMER, 0)
+     engine.WRITEPOINT("VP_FWU_Filter_Alarm", 0)
+-# LJH[2026.1117]?쇱꽌 ?뚮엺 遺꾨━? ?꾩닔 ?꾪꽣 媛먯떆 ?좎?: E ----
++# LJH[2026.1117]?쇱꽌 ?뚮엺 遺꾨━? ?꾩닔 ?꾪꽣 媛먯떆 ?좎?
+diff --git a/fwu_v2/Logic/Alarm-3.py b/fwu_v2/Logic/Alarm-3.py
+index ef48090..bd96a64 100644
+--- a/fwu_v2/Logic/Alarm-3.py
++++ b/fwu_v2/Logic/Alarm-3.py
+@@ -1,4 +1,3 @@
+-# LJH[2026.1117]湲곗〈 ?⑥씪 ?좊웾怨?媛먯떆 遺꾨━: S ----
+ SF_1_COMM_TIMER = 0
+ SF_2_COMM_TIMER = 1
+ SF_3_COMM_TIMER = 2
+@@ -13,7 +12,6 @@ FAN_COMM_CONFIRM_SECONDS = 10
+ ATS_COMM_CONFIRM_SECONDS = 10
+ # ATS??CH2 RS485 援ъ꽦?쇰줈 ?곌껐??寃? DI ?낅젰 ?쒓린? ?ㅼ젣 HW 援ъ꽦???議고븳??
+ # ?꾩옱 XML ?듭떊 ?ы듃 諛곗튂??援ы삎 留듭씠誘濡??ㅼ옣 ?꾩뿉 ?섏젙?댁빞 ?쒕떎.
+-# 二쇱슂 釉붾줉??湲곗〈 ?ㅽ뻾 ?쒖꽌瑜??좎??섎ŉ, ?욎꽑 釉붾줉? 吏곸쟾 ?먯젙媛믪쓣 ?ъ슜?????덈떎.
+ engine = ddc_logic()
+ 
+ if engine.READPOINT_ALARM("FWU_SF-1.Current_RPM") == COMM_FAULT_CODE :
+@@ -84,4 +82,4 @@ else :
+     engine.WRITEPOINT("VP_FWU_ATS_Comm_Fault", 0)
+     engine.SECTIMER(ATS_COMM_TIMER, 0)
+ 
+-# LJH[2026.1117]湲곗〈 ?⑥씪 ?좊웾怨?媛먯떆 遺꾨━: E ----
++# LJH[2026.1117]湲곗〈 ?⑥씪 ?좊웾怨?媛먯떆 遺꾨━
+diff --git a/fwu_v2/Logic/Damper Signal Alarm.py b/fwu_v2/Logic/Damper Signal Alarm.py
+index 194f75f..397a92f 100644
+--- a/fwu_v2/Logic/Damper Signal Alarm.py	
++++ b/fwu_v2/Logic/Damper Signal Alarm.py	
+@@ -1,6 +1,5 @@
+-# LJH[2026.1117]?먰띁 ?꾩튂 誘명솗??諛??묒젏 紐⑥닚 媛먯떆: S ----
+ engine = ddc_logic()
+-# 5珥덈뒗 ?묒젏 ?쒓컙 蹂??諛곗젣???꾩떆媛? ?≪텛?먯씠???쒗뿕 ??議곗젙.
++
+ SAD_1_UNKNOWN_TIMER = 0
+ if engine.READPOINT("VP_FWU_SF_Status") == 1 and engine.READPOINT("FWU_SAD-1_4_COMMAND") == 1 and engine.READPOINT("FWU_SAD-1_OPEN_STATUS") == 0 and engine.READPOINT("FWU_SAD-1_CLOSE_STATUS") == 0:
+     if engine.SECTIMER(SAD_1_UNKNOWN_TIMER, 1) > engine.READPOINT("VP_FWU_SAD_Unknown_Delay"):
+@@ -57,4 +56,4 @@ if engine.READPOINT("FWU_SAD-4_OPEN_STATUS") == 1 and engine.READPOINT("FWU_SAD-
+ else:
+     engine.SECTIMER(SAD_4_CONFLICT_TIMER, 0)
+     engine.WRITEPOINT("VP_FWU_SAD-4_Signal_Conflict_Alarm", 0)
+-# LJH[2026.1117]?먰띁 ?꾩튂 誘명솗??諛??묒젏 紐⑥닚 媛먯떆: E ----
++# LJH[2026.1117]?먰띁 ?꾩튂 誘명솗??諛??묒젏 紐⑥닚 媛먯떆
+diff --git a/fwu_v2/Logic/Initialization.py b/fwu_v2/Logic/Initialization.py
+index dc1b97d..bdf8e10 100644
+--- a/fwu_v2/Logic/Initialization.py
++++ b/fwu_v2/Logic/Initialization.py
+@@ -25,7 +25,7 @@ else:
+             engine.WRITEPOINT("VP_FWU_BMS_PLC_Comm_Fault", 1)
+         else:
+             b_hb_ok = 1
+-engine.WRITEPOINT("VP_FWU_Upper_Comm_Enable_Prev", b_upper_enabled)
++engine.WRITEPOINT("VP_FWU_Upper_Comm_Enable_Prev", b_upper_enabled)     #VP_FWU_Upper_Comm_Enable_Prev = 1: ?곸쐞 ?듭떊 ?쒖꽦?붾맖
+ if engine.READPOINT("VP_FWU_BMS_PLC_Comm_Reset") == 1:
+     if b_hb_ok == 1:
+         engine.WRITEPOINT("VP_FWU_BMS_PLC_Comm_Fault", 0)
+@@ -434,8 +434,8 @@ if b_sf_run != engine.READPOINT("VP_FWU_SF_Status") :
+ else :
+     engine.SECTIMER(SF_STATUS_TIMER, 0)
+ 
+-if engine.READPOINT("VP_FWU_SF_Status") == 1 and engine.READPOINT("FWU_SAFLOW_DP") >= 5 :
+-    sa_flow = engine.READPOINT("VP_FWU_SA_Flow_Coef") * engine.READPOINT("FWU_SAFLOW_DP") ** 0.5 * engine.READPOINT("VP_FWU_SAF_VA-2")
++if engine.READPOINT("VP_FWU_SF_Status") == 1 and engine.READPOINT("FWU_SAFLOW_DP") >= 5 :       #???뺤쓽?濡?("saflow_dp") >= 5 : ?쇰줈 ?섏젙?섎뒗嫄??대뼡吏?
++    sa_flow = engine.READPOINT("VP_FWU_SA_Flow_Coef") * engine.READPOINT("FWU_SAFLOW_DP") ** 0.5 * engine.READPOINT("VP_FWU_SAF_VA-2")      #VP_FWU_SAF_VA-2 ?곸닔??臾댁뒯媛?
+     engine.WRITEPOINT("VP_FWU_SA_Flow", sa_flow)
+ else :
+     engine.WRITEPOINT("VP_FWU_SA_Flow", 0)
+diff --git a/fwu_v2/Logic/PICV Control.py b/fwu_v2/Logic/PICV Control.py
+index 06805be..1694cae 100644
+--- a/fwu_v2/Logic/PICV Control.py	
++++ b/fwu_v2/Logic/PICV Control.py	
+@@ -1,11 +1,11 @@
+ # LJH[2026.1117]??諛몃툕 怨듯넻 ?됰갑 紐낅졊: S ----
+ PICV_LOOP = 1
+-# AO3 怨듯넻 紐낅졊????諛몃툕???꾨떖?쒕떎. 媛쒕룄쨌?좊웾쨌?⑤룄??RS485濡?媛곴컖 ?섏떊.
++# AO3(FWU_PICV_CONTROL) 怨듯넻 紐낅졊????諛몃툕???꾨떖?쒕떎. 媛쒕룄쨌?좊웾쨌?⑤룄??RS485濡?媛곴컖 ?섏떊.
+ # ?좊웾 紐⑤뱶?먯꽌 100%???ㅼ젙 理쒕? ?좊웾 ?붽뎄?대ŉ ?ㅼ젣 媛쒕룄 100%? ?ㅻⅤ??
+ # SAT 怨좎옣 ??100% ?붽뎄 ?좎?. 蹂듦뎄 ??PI ?꾩쟻 ?곹깭???곕Ⅸ 異쒕젰쨌?⑤룄 蹂???뺤씤.
+ # Command=1?닿퀬 ???뺤? ?곹깭?대㈃ 湲곗〈 紐낅졊 ?좎?. 鍮꾩긽 P1쨌?먭꺽 P2??蹂꾨룄 ?곗꽑.
+ # ?섎룞 Command=0? ?먮룞 ?ロ옒 ?꾨떂. 臾댄뭾 以??됱닔 怨듦툒?????HMI ?덈궡 寃??
+-# AO ?⑥꽑쨌?꾩썝 ?곸떎 ???꾩튂???쒖“???뺤씤 ?????湲곕뒫 ?곸슜 ?щ? 寃곗젙.
++# AO ?⑥꽑쨌?꾩썝 ?곸떎 ???꾩튂???쒖“???뺤씤 ?????湲곕뒫 ?곸슜 ?щ? 寃곗젙. (?⑥꽑 ??0%濡??뚯븘媛??諛몃툕???ъ슜X ?댁빞??
+ engine = ddc_logic()
+ 
+ picv_p = engine.READPOINT("VP_FWU_PICV_PGain")
+diff --git a/fwu_v2/Logic/SF Control.py b/fwu_v2/Logic/SF Control.py
+index 343497d..8b1b900 100644
+--- a/fwu_v2/Logic/SF Control.py	
++++ b/fwu_v2/Logic/SF Control.py	
+@@ -1,9 +1,9 @@
+-# LJH[2026.1117]?⑤룄 怨좎옣 ?泥댁슫?꾧낵 ??諛몃툕 ?뺤? ?곌퀎: S ----
++# LJH[2026.1117]?⑤룄 ?쇱꽌 怨좎옣 ???泥댁슫?? ??諛몃툕 ?ロ옒怨????뺤? ?곌퀎: S ----
+ SPEED_OUTPUT_TIMER = 1
+ # 紐⑤뱶 UI???뺤닔 0~4留??꾩넚. 吏곸젒 ?곌린瑜??덉슜?섎㈃ 蹂꾨룄 媛?寃利??꾩슂.
+ # ?섎룞 ?띾룄??肄붾뱶 ?쒗븳 ?놁쓬. HMI?먯꽌 ?뺤? 0 ?먮뒗 理쒖냼~理쒕? ?띾룄留??덉슜.
+-# HMI?먯꽌 理쒖냼 <= 理쒕?瑜??뺤씤??寃? 理쒖냼 30% ?좎?, QTS 20%????媛쒕컻? ?뺤씤 ?꾩슂.
+-# ?T 紐⑺몴 -2?껊뒗 SMX01 ?꾩떆媛? ?묒쓽 RAT-SAT ?댁쟾?먯꽌 理쒕??띾룄??癒몃Ъ ???덉뼱 ?ы솗??
++# HMI?먯꽌 理쒖냼 <= 理쒕?瑜??뺤씤??寃? 理쒖냼 30% ?좎?, QTS 20%??肄붾뱶 由щ럭???뺤씤 ?꾩슂.
++# ?T 紐⑺몴 -2?껊뒗 SMX01 湲곗? ?꾩떆媛? ?묒쓽 RAT-SAT ?댁쟾?먯꽌 理쒕??띾룄??癒몃Ъ ???덉뼱 ?ы솗??
+ # ?뺤긽 ?뺤?????諛몃툕 ?ロ옒源뚯? ?湲? 誘명룓???쒗븳?쒓컙/?泥??뺤? ?뺤콉? 異뷀썑 寃??
+ # ???듭떊 ?댁긽 ???꾩껜 AO ?꾪솚. ???ъ쓽 Run쨌AO/RPM ?곗꽑沅뙿룻솚?걔룸났援??숈옉 ?뺤씤.
+ RAT_LOOP = 1
+@@ -44,7 +44,7 @@ sa_czt_p = engine.READPOINT("VP_FWU_SF_CZT_PGain")
+ sa_czt_i = engine.READPOINT("VP_FWU_SF_CZT_IGain")
+ 
+ if engine.READPOINT("FWU_EMERGENCY") == 0 :
+-    engine.RELEASE_PRI("FWU_SF-1_4_SPEED_CONTROL", 1)
++    engine.RELEASE_PRI("FWU_SF-1_4_SPEED_CONTROL", 1)       #FWU_SF-1_8_SPEED_CONTROL濡??⑹퀜????(湲곗〈 諛곗꽑??1~4, 5~8濡??섎돇???덉쓬)
+     engine.RELEASE_PRI("FWU_SF-5_8_SPEED_CONTROL", 1)
+     engine.RELEASE_PRI("FWU_SF-1.Target_RPM_Set", 1)
+     engine.RELEASE_PRI("FWU_SF-2.Target_RPM_Set", 1)
+@@ -88,7 +88,7 @@ if engine.READPOINT("FWU_EMERGENCY") == 0 :
+                     engine.LOOP2_INIT(RDP_LOOP)
+                     engine.LOOP2_INIT(DELTA_T_LOOP)
+                 if b_bms_fail == 1 :
+-                    if engine.READPOINT("VP_FWU_BMS_Comm_Fail_Mode") == 1 or engine.READPOINT("VP_FWU_SF_Speed_Value") < engine.READPOINT("VP_FWU_SF_Speed_Min") :
++                    if engine.READPOINT("VP_FWU_BMS_Comm_Fail_Mode") == 1 or engine.READPOINT("VP_FWU_SF_Speed_Value") < engine.READPOINT("VP_FWU_SF_Speed_Min") :      #VP_FWU_BMS_Comm_Fail_Mode = 1: ??理쒕? ?띾룄 ?댁쟾, 0: 留덉?留????띾룄 ?좎?
+                         engine.WRITEPOINT("VP_FWU_SF_Speed_Value", engine.READPOINT("VP_FWU_SF_Speed_Max"))
+                     engine.LOOP2_INIT(RAT_LOOP)
+                     engine.LOOP2_INIT(RDP_LOOP)
+diff --git a/fwu_v2/Logic/Zone CZT Alarm.py b/fwu_v2/Logic/Zone CZT Alarm.py
+index 7c24b32..f38558b 100644
+--- a/fwu_v2/Logic/Zone CZT Alarm.py	
++++ b/fwu_v2/Logic/Zone CZT Alarm.py	
+@@ -1,4 +1,3 @@
+-# LJH[2026.1117]CZT ?쇱꽌 10媛?怨좎옣 媛먯떆: S ----
+ engine = ddc_logic()
+ # 誘몄궗???쇱꽌???뚮엺怨???대㉧瑜??댁젣?쒕떎. 湲곗〈 20珥??먯젙 ?좎?.
+ CZT_1_FAIL_TIMER = 0
+@@ -71,4 +70,4 @@ if engine.READPOINT("VP_FWU_CZT_Count") >= 10 and engine.READPOINT("VP_FWU_CZT-1
+ else:
+     engine.SECTIMER(CZT_10_FAIL_TIMER, 0)
+     engine.WRITEPOINT("VP_FWU_CZT-10_Failure_Alarm", 0)
+-# LJH[2026.1117]CZT ?쇱꽌 10媛?怨좎옣 媛먯떆: E ----
++# LJH[2026.1117]CZT ?쇱꽌 10媛?怨좎옣 媛먯떆
+\ No newline at end of file
+diff --git a/fwu_v2/Logic/Zone HZT Alarm.py b/fwu_v2/Logic/Zone HZT Alarm.py
+index 80f8b3a..093f3bc 100644
+--- a/fwu_v2/Logic/Zone HZT Alarm.py	
++++ b/fwu_v2/Logic/Zone HZT Alarm.py	
+@@ -1,4 +1,3 @@
+-# LJH[2026.1117]HZT ?쇱꽌 10媛?怨좎옣 媛먯떆: S ----
+ engine = ddc_logic()
+ # 誘몄궗???쇱꽌???뚮엺怨???대㉧瑜??댁젣?쒕떎. 湲곗〈 20珥??먯젙 ?좎?.
+ HZT_1_FAIL_TIMER = 0
+@@ -71,4 +70,4 @@ if engine.READPOINT("VP_FWU_HZT_Count") >= 10 and engine.READPOINT("VP_FWU_HZT-1
+ else:
+     engine.SECTIMER(HZT_10_FAIL_TIMER, 0)
+     engine.WRITEPOINT("VP_FWU_HZT-10_Failure_Alarm", 0)
+-# LJH[2026.1117]HZT ?쇱꽌 10媛?怨좎옣 媛먯떆: E ----
++# LJH[2026.1117]HZT ?쇱꽌 10媛?怨좎옣 媛먯떆
+diff --git a/fwu_v2/Logic/Zone RDP Alarm.py b/fwu_v2/Logic/Zone RDP Alarm.py
+index 53f32aa..a076781 100644
+--- a/fwu_v2/Logic/Zone RDP Alarm.py	
++++ b/fwu_v2/Logic/Zone RDP Alarm.py	
+@@ -1,4 +1,3 @@
+-# LJH[2026.1117]RDP ?쇱꽌 10媛?怨좎옣 媛먯떆: S ----
+ engine = ddc_logic()
+ # 誘몄궗???쇱꽌???뚮엺怨???대㉧瑜??댁젣?쒕떎. 湲곗〈 20珥??먯젙 ?좎?.
+ RDP_1_FAIL_TIMER = 0
+@@ -71,4 +70,4 @@ if engine.READPOINT("VP_FWU_RDP_Count") >= 10 and engine.READPOINT("VP_FWU_RDP-1
+ else:
+     engine.SECTIMER(RDP_10_FAIL_TIMER, 0)
+     engine.WRITEPOINT("VP_FWU_RDP-10_Failure_Alarm", 0)
+-# LJH[2026.1117]RDP ?쇱꽌 10媛?怨좎옣 媛먯떆: E ----
++# LJH[2026.1117]RDP ?쇱꽌 10媛?怨좎옣 媛먯떆
+\ No newline at end of file
